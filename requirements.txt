@@ -1,0 +1,8 @@
+flask==2.3.3
+gunicorn==21.2.0
+torch==2.7.1+cpu
+torchvision==0.22.1+cpu
+medmnist==3.0.2
+matplotlib==3.10.3
+numpy
+--extra-index-url https://download.pytorch.org/whl/cpu
