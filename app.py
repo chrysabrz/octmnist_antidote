@@ -1,12 +1,12 @@
 """
-app.py  —  OCTMNIST Adversarial Attack Simulator
+app.py    OCTMNIST Adversarial Attack Simulator
 =================================================
 A self-contained Flask web app.  The UI lets you:
   • Pick a true class and a sample index from the test set
   • Choose FGSM, PGD, CW-L2, or random noise
   • Set epsilon and (for PGD) steps
   • See the original scan, perturbed scan, perturbation map
-    and confidence bars — all computed by the real PyTorch model
+    and confidence bars  all computed by the real PyTorch model
 
 Run:
     python app.py
@@ -138,7 +138,7 @@ def load_model():
         m.load_state_dict(torch.load(MODEL_PATH, map_location=DEVICE))
         print(f"[model] Loaded from {MODEL_PATH}")
     else:
-        print(f"[model] WARNING: {MODEL_PATH} not found — model is untrained!")
+        print(f"[model] WARNING: {MODEL_PATH} not found  model is untrained!")
     m.eval()
     return m
 
@@ -179,7 +179,7 @@ def pgd_attack(model, img, label, epsilon, alpha=None, steps=20):
 
 def cw_l2_attack(model, img, label, c=1.0, steps=20, lr=0.01):
     """
-    Carlini & Wagner L2 attack — 20 steps for interactive speed.
+    Carlini & Wagner L2 attack  20 steps for interactive speed.
     Minimises ||delta||_2 + c * hinge_loss(f(x+delta), y).
     Finds the minimum L2-norm perturbation causing misclassification.
     Note: 20 steps is reduced from the 100 used in batch evaluation
@@ -209,7 +209,7 @@ def cw_l2_attack(model, img, label, c=1.0, steps=20, lr=0.01):
 
 def random_noise_attack(model, img, label, epsilon):
     """
-    Random uniform noise baseline — not a real adversarial attack.
+    Random uniform noise baseline  not a real adversarial attack.
     Adds noise sampled uniformly from [-epsilon, +epsilon] to every pixel.
     No gradient used. Demonstrates that structured attacks are far more
     dangerous than unstructured noise at the same perturbation budget.
@@ -260,7 +260,7 @@ def diff_to_b64(orig_display, adv_display):
 def saliency_to_b64(model, img, pred_class):
     """
     Vanilla gradient saliency map (Simonyan et al., 2014).
-    Computes |d(score_c)/d(x)| — how much each pixel contributes
+    Computes |d(score_c)/d(x)|  how much each pixel contributes
     to the model's confidence in class c.
     Bright = high influence on the prediction.
     This is the standard visualization used in adversarial medical imaging papers
@@ -539,7 +539,7 @@ HTML = r"""
 <body>
 <div class="page">
 
-  <h1>Adversarial attack simulator — OCTMNIST
+  <h1>Adversarial attack simulator  OCTMNIST
     <span class="badge {{ 'real' if real_data else 'synth' }}">
       {{ 'real data' if real_data else 'synthetic data' }}
     </span>
@@ -607,11 +607,11 @@ HTML = r"""
   </div>
   <div class="grid-2">
     <div class="panel">
-      <div class="panel-label">Saliency — clean <span style="font-size:10px;color:#888">(where model attends)</span></div>
+      <div class="panel-label">Saliency  clean <span style="font-size:10px;color:#888">(where model attends)</span></div>
       <div id="salCleanWrap"><span class="panel-empty">—</span></div>
     </div>
     <div class="panel">
-      <div class="panel-label">Saliency — after attack <span style="font-size:10px;color:#888">(attention shift)</span></div>
+      <div class="panel-label">Saliency  after attack <span style="font-size:10px;color:#888">(attention shift)</span></div>
       <div id="salAdvWrap"><span class="panel-empty">—</span></div>
     </div>
   </div>
@@ -741,13 +741,13 @@ HTML = r"""
       const atk = payload.attack;
       if (eps === 0 && atk !== "cw") {
         v.className = "verdict ok";
-        v.textContent = `No attack (ε=0) — model predicts: ${["CNV","DME","Drusen","Normal"][d.clean_pred]}`;
+        v.textContent = `No attack (ε=0)  model predicts: ${["CNV","DME","Drusen","Normal"][d.clean_pred]}`;
       } else if (d.adv_pred !== d.true_class) {
         v.className = "verdict fooled";
-        v.textContent = `Attack successful — model predicted ${["CNV","DME","Drusen","Normal"][d.adv_pred]} instead of ${["CNV","DME","Drusen","Normal"][d.true_class]}`;
+        v.textContent = `Attack successful  model predicted ${["CNV","DME","Drusen","Normal"][d.adv_pred]} instead of ${["CNV","DME","Drusen","Normal"][d.true_class]}`;
       } else {
         v.className = "verdict warn";
-        v.textContent = `Attack not yet successful — model still predicts ${["CNV","DME","Drusen","Normal"][d.adv_pred]}`;
+        v.textContent = `Attack not yet successful  model still predicts ${["CNV","DME","Drusen","Normal"][d.adv_pred]}`;
       }
 
       // Metrics
